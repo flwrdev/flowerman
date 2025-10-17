@@ -1,0 +1,189 @@
+Playfair Display + Nunito — Full CSS Structure
+This document contains a complete, copy-paste-ready CSS structure using Playfair Display for headings and Nunito for body text, plus a comparison section showing differences vs Playfair Display + Lato.
+
+1 — Font preload (Add in <head> of theme.liquid)
+<!-- Fonts: Playfair Display + Nunito -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+
+2 — :root variables (global token system)
+:root {
+  /* Colors */
+  --color-brand-accent: #d8aba0;
+  --color-accent-dark: #c79b91;
+  --color-bg-ivory: #fff9f8;
+  --color-bg-white: #ffffff;
+  --color-text-primary: #333333;
+  --color-text-body: #444444;
+  --color-text-muted: #666666;
+  --color-border-sand: #f2e7e4;
+
+  /* Fonts */
+  --font-family-heading: 'Playfair Display', serif;
+  --font-family-body: 'Nunito', sans-serif;
+
+  /* Sizes */
+  --fs-h1: 3.25rem; /* desktop */
+  --fs-h2: 2.5rem;
+  --fs-h3: 1.75rem;
+  --fs-h4: 1.5rem;
+  --fs-body: 1.125rem;
+  --fs-small: 0.875rem;
+
+  /* Weights */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Spacing & rhythm */
+  --line-height-body: 1.85;
+  --line-height-heading: 1.2;
+  --letter-spacing-body: 0.02em;
+  --spacing-unit: 8px;
+
+  /* Radius & shadow */
+  --radius-card: 12px;
+  --shadow-soft: 0 4px 10px rgba(0,0,0,0.05);
+  --shadow-hover: 0 8px 20px rgba(0,0,0,0.08);
+  --transition-base: all 0.3s ease;
+}
+
+
+3 — Global base styles
+html { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+*, *::before, *::after { box-sizing: inherit; }
+
+body {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-size: var(--fs-body);
+  color: var(--color-text-body);
+  background: var(--color-bg-ivory);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+h1,h2,h3,h4,h5,h6 {
+  font-family: var(--font-family-heading);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-heading);
+  margin: calc(var(--spacing-unit) * 2) 0 calc(var(--spacing-unit) * 0.75);
+}
+
+h1 { font-size: var(--fs-h1); font-weight: 700; }
+h2 { font-size: var(--fs-h2); font-weight: 600; }
+h3 { font-size: var(--fs-h3); font-weight: 600; }
+h4 { font-size: var(--fs-h4); font-weight: 600; }
+
+p { margin-bottom: calc(var(--spacing-unit) * 3); max-width: 65ch; }
+
+a { color: var(--color-text-primary); text-decoration: underline; text-decoration-color: var(--color-brand-accent); text-underline-offset: 4px; }
+a:hover, a:focus { color: var(--color-brand-accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+
+4 — Buttons
+.button, button, input[type="submit"] {
+  font-family: var(--font-family-body);
+  font-weight: var(--fw-semibold);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  background: linear-gradient(180deg, var(--color-brand-accent), var(--color-accent-dark));
+  border: none;
+  border-radius: 24px;
+  padding: 0.9rem 1.5rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.button:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+.button:focus-visible { outline: 3px solid rgba(216,171,160,0.2); outline-offset: 2px; }
+
+.button--secondary { background: transparent; color: var(--color-brand-accent); border: 2px solid var(--color-brand-accent); }
+
+
+5 — Product card & images
+.product-card {
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--color-border-sand);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: var(--color-bg-white);
+}
+.product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); cursor: pointer; }
+
+.product-card__image-wrapper { position: relative; overflow: hidden; }
+.product-card__image { width: 100%; height: 100%; object-fit: cover; display:block; transition: transform 0.4s ease; }
+.product-card:hover .product-card__image { transform: scale(1.05); }
+
+.product-card__meta { padding: 1rem; }
+.product-card__title { font-family: var(--font-family-heading); font-size: 1.05rem; font-weight: 600; color: var(--color-text-primary); margin: 0 0 0.35rem 0; }
+.product-card__price { font-weight: var(--fw-semibold); color: var(--color-brand-accent); }
+
+
+6 — Layout & motifs (dividers, watermark)
+hr.floral-divider { border: none; height: 2px; background: linear-gradient(to right, transparent, var(--color-brand-accent), transparent); margin: calc(var(--spacing-unit) * 6) auto; width: 80%; max-width: 420px; }
+
+.has-watermark { position: relative; }
+.has-watermark::before {
+  content: '';
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 150px;
+  height: 150px;
+  background-image: url('{{ "floral-watermark.svg" | asset_url }}');
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .has-watermark::before { width: 80px; height: 80px; bottom: 10px; right: 10px; }
+}
+
+
+7 — Accessibility & responsive tweaks
+@media (max-width: 1024px) {
+  :root { --fs-h1: 2.25rem; --fs-h2: 1.75rem; }
+}
+@media (max-width: 750px) {
+  .button, button { width: 100%; padding: 1rem; }
+  h1 { font-size: 2rem; }
+}
+
+.visually-hidden { position: absolute !important; height: 1px; width: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }
+
+
+8 — How to apply (summary)
+Upload floral-watermark.svg to Assets.
+
+
+Add the Google Fonts preload to theme.liquid head.
+
+
+Create a new CSS asset (e.g., playfair_nunito.css) and paste this code into it (or merge with your layout_and_motifs.css).
+
+
+Include the stylesheet in theme.liquid after theme.css:
+
+
+{{ 'theme.css' | asset_url | stylesheet_tag }}
+{{ 'playfair_nunito.css' | asset_url | stylesheet_tag }}
+
+Insert <hr class="floral-divider"> where you want the divider, or add class="has-watermark" to sections to show watermark.
+
+
+
+
